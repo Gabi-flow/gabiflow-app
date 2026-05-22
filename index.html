@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GabiFlow App — Login</title>
+<meta name="description" content="GabiFlow App entry point for owners and employees." />
+<style>
+:root{--bg:#0B1220;--panel:#0F172A;--panel2:#0B1426;--text:#E5E7EB;--muted:#9CA3AF;--gold:#D4AF37;--gold2:#c9a227;--info:#60A5FA;--border:rgba(255,255,255,.11);--border2:rgba(255,255,255,.16);--shadow:0 18px 48px rgba(0,0,0,.30);--danger:#F87171;--ok:#34D399}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(900px 620px at 18% -10%,rgba(96,165,250,.13),transparent 58%),radial-gradient(820px 560px at 105% 10%,rgba(212,175,55,.10),transparent 58%),linear-gradient(180deg,var(--bg),#070B12);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before,body::after{content:'';position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(28px)}
+body::before{top:-18vh;right:-12vw;width:56vw;height:56vw;opacity:.18;background:radial-gradient(circle,rgba(96,165,250,.34),transparent 70%);animation:floatBlue 20s ease-in-out infinite alternate}
+body::after{bottom:-20vh;left:-12vw;width:44vw;height:44vw;opacity:.16;background:radial-gradient(circle,rgba(212,175,55,.28),transparent 72%);animation:floatGold 24s ease-in-out infinite alternate}
+@keyframes floatBlue{to{transform:translate(-4vw,4vh) scale(1.08)}}
+@keyframes floatGold{to{transform:translate(5vw,-3vh) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){body::before,body::after{animation:none!important}}
+a{color:inherit;text-decoration:none}.shell{position:relative;z-index:1;min-height:100vh;display:grid;grid-template-columns:260px 1fr}.sidebar{background:rgba(15,23,42,.72);backdrop-filter:blur(14px);border-right:1px solid var(--border);padding:22px;display:flex;flex-direction:column;gap:22px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.2px;font-size:1.15rem}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--gold),#8D6F19);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:900;box-shadow:0 10px 22px rgba(212,175,55,.20)}.badge{display:inline-flex;align-items:center;gap:8px;width:max-content;padding:7px 12px;border-radius:999px;background:rgba(212,175,55,.10);border:1px solid rgba(212,175,55,.35);color:var(--gold);font-size:.78rem;font-weight:800;letter-spacing:.4px;text-transform:uppercase}.badge .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(212,175,55,.45);animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(212,175,55,0)}}.side-nav{display:grid;gap:8px}.side-nav a,.side-nav button{width:100%;border:1px solid transparent;background:transparent;color:#CBD5E1;text-align:left;padding:12px 13px;border-radius:13px;font:inherit;font-weight:700;cursor:pointer}.side-nav a.active,.side-nav button.active{background:rgba(212,175,55,.13);color:var(--gold);border-color:rgba(212,175,55,.28)}.side-nav a:hover,.side-nav button:hover{background:rgba(255,255,255,.06)}.side-foot{margin-top:auto;color:var(--muted);font-size:.9rem}.main{min-width:0}.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 28px;border-bottom:1px solid var(--border);background:rgba(11,20,38,.50);backdrop-filter:blur(12px);position:sticky;top:0;z-index:3}.top-title{font-weight:900}.top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.lang-switch{display:flex;gap:8px}.lang-switch button{border:1px solid var(--border2);background:rgba(15,23,42,.78);color:var(--text);padding:8px 11px;border-radius:999px;cursor:pointer;font-weight:800}.lang-switch button.active{background:var(--gold);color:var(--bg);border-color:transparent}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 15px;border-radius:12px;border:1px solid transparent;font:inherit;font-weight:850;cursor:pointer;min-height:42px}.btn.primary{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--bg);box-shadow:0 8px 20px rgba(212,175,55,.16)}.btn.secondary{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.14);color:var(--text)}.btn.info{background:linear-gradient(135deg,var(--info),#3B82F6);color:#06111f}.content{padding:34px 28px 42px}.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:stretch}.panel{background:rgba(15,23,42,.78);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow);padding:26px}.panel.soft{background:rgba(15,23,42,.58);backdrop-filter:blur(12px)}h1{font-size:clamp(2rem,4vw,3.3rem);line-height:1.03;margin:12px 0 14px}h1::after{content:'';display:block;width:62px;height:3px;background:linear-gradient(90deg,var(--gold),transparent);margin-top:18px;border-radius:2px}.lead{color:#D1D5DB;font-size:1.02rem;line-height:1.75;max-width:70ch}.mini{font-size:.92rem;color:var(--muted)}.login-grid{display:grid;gap:14px}.login-card{border:1px solid rgba(255,255,255,.11);background:rgba(11,20,38,.78);border-radius:18px;padding:18px;display:grid;gap:10px;transition:.18s transform,.18s border-color,.18s background}.login-card:hover{transform:translateY(-2px);border-color:rgba(212,175,55,.32);background:rgba(11,20,38,.92)}.login-card h3{margin:0;color:var(--gold);font-size:1.04rem}.login-card p{margin:0;color:#CBD5E1;line-height:1.65}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}.stat{background:rgba(15,23,42,.72);border:1px solid var(--border);border-radius:18px;padding:18px}.stat strong{display:block;font-size:1.5rem;color:var(--gold)}.section{margin-top:22px}.section-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px}.section-head h2{margin:0;font-size:1.25rem}.appointments{display:grid;gap:10px}.appointment{display:grid;grid-template-columns:78px 1fr auto;gap:13px;align-items:center;border:1px solid rgba(255,255,255,.10);background:rgba(15,23,42,.72);border-radius:16px;padding:13px}.time{font-weight:900;color:var(--info)}.client{font-weight:850}.tag{display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);color:#CBD5E1;font-weight:750;font-size:.85rem}.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:rgba(15,23,42,.94);border:1px solid rgba(212,175,55,.35);color:var(--text);box-shadow:var(--shadow);padding:13px 16px;border-radius:14px;z-index:20;transition:.18s}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.lang{display:none}.lang.active{display:block}.mobile-menu{display:none}
+@media(max-width:920px){.shell{grid-template-columns:1fr}.sidebar{position:fixed;inset:0 auto 0 0;width:min(82vw,300px);z-index:10;transform:translateX(-105%);transition:.22s;box-shadow:var(--shadow)}.sidebar.open{transform:translateX(0)}.mobile-menu{display:inline-flex}.topbar{padding:0 14px}.content{padding:24px 14px 34px}.hero{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.appointment{grid-template-columns:1fr;align-items:start}.top-actions{gap:7px}.btn{width:auto}.lang-switch button{padding:8px 10px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="logo">G</div><div>GabiFlow</div></div>
+    <span class="badge"><span class="dot"></span>App Preview</span>
+    <nav class="side-nav">
+      <a class="active" href="#dashboard">Dashboard</a>
+      <button onclick="comingSoon()">Appointments</button>
+      <button onclick="comingSoon()">Clients</button>
+      <button onclick="comingSoon()">Services</button>
+      <button onclick="comingSoon()">Settings</button>
+    </nav>
+    <div class="side-foot">
+      <div>www.gabiflow.eu</div>
+      <div class="mini">Production app entry point</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="btn secondary mobile-menu" onclick="toggleMenu()">☰</button>
+        <div class="top-title">GabiFlow App</div>
+      </div>
+      <div class="top-actions">
+        <a class="btn secondary" href="https://www.gabiflow.eu">Landing</a>
+        <div class="lang-switch">
+          <button class="active" data-lang="en">EN</button>
+          <button data-lang="el">EL</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="content" id="dashboard">
+      <div class="hero">
+        <div class="panel soft">
+          <div class="lang active">
+            <span class="badge"><span class="dot"></span>Coming online</span>
+            <h1>Your GabiFlow workspace starts here.</h1>
+            <p class="lead">This is the app entry point for owners and teams. Soon you will be able to log in, create your store, manage appointments, clients, services and daily flow from one calm workspace.</p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;">
+              <button class="btn primary" onclick="comingSoon()">Owner Login</button>
+              <button class="btn secondary" onclick="comingSoon()">Create Account</button>
+              <button class="btn info" onclick="comingSoon()">Employee Login</button>
+            </div>
+          </div>
+          <div class="lang">
+            <span class="badge"><span class="dot"></span>Coming online</span>
+            <h1>Το GabiFlow workspace ξεκινά εδώ.</h1>
+            <p class="lead">Αυτό είναι το σημείο εισόδου της εφαρμογής για ιδιοκτήτες και ομάδες. Σύντομα θα μπορείς να κάνεις login, να δημιουργείς κατάστημα και να διαχειρίζεσαι ραντεβού, πελάτες, υπηρεσίες και καθημερινή ροή από ένα ήρεμο workspace.</p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;">
+              <button class="btn primary" onclick="comingSoon()">Owner Login</button>
+              <button class="btn secondary" onclick="comingSoon()">Create Account</button>
+              <button class="btn info" onclick="comingSoon()">Employee Login</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="lang active">
+            <h2 style="margin-top:0;">Access options</h2>
+            <div class="login-grid">
+              <div class="login-card"><h3>Owner</h3><p>Email and password access for the business owner.</p></div>
+              <div class="login-card"><h3>Create Account</h3><p>New store setup and onboarding flow.</p></div>
+              <div class="login-card"><h3>Employee</h3><p>Store-code based access for team members.</p></div>
+            </div>
+          </div>
+          <div class="lang">
+            <h2 style="margin-top:0;">Επιλογές πρόσβασης</h2>
+            <div class="login-grid">
+              <div class="login-card"><h3>Owner</h3><p>Είσοδος ιδιοκτήτη με email και password.</p></div>
+              <div class="login-card"><h3>Create Account</h3><p>Νέο account, δημιουργία καταστήματος και onboarding.</p></div>
+              <div class="login-card"><h3>Employee</h3><p>Είσοδος προσωπικού με store code και στοιχεία πρόσβασης.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><strong>12</strong><span class="lang active">Today’s appointments</span><span class="lang">Σημερινά ραντεβού</span></div>
+        <div class="stat"><strong>124</strong><span class="lang active">Client records</span><span class="lang">Καρτέλες πελατών</span></div>
+        <div class="stat"><strong>4</strong><span class="lang active">Active staff</span><span class="lang">Ενεργοί υπάλληλοι</span></div>
+      </div>
+
+      <section class="section">
+        <div class="section-head">
+          <h2><span class="lang active">Preview schedule</span><span class="lang">Προεπισκόπηση προγράμματος</span></h2>
+          <span class="tag">Demo data</span>
+        </div>
+        <div class="appointments">
+          <div class="appointment"><div class="time">10:00</div><div><div class="client">Maria K.</div><div class="mini">Hair color · 90 min</div></div><span class="tag">Confirmed</span></div>
+          <div class="appointment"><div class="time">11:45</div><div><div class="client">Nikos P.</div><div class="mini">Beard trim · 30 min</div></div><span class="tag">Waiting</span></div>
+          <div class="appointment"><div class="time">13:00</div><div><div class="client">Eleni A.</div><div class="mini">Nails · 60 min</div></div><span class="tag">Confirmed</span></div>
+        </div>
+      </section>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast">App login flow is coming soon.</div>
+<script>
+const buttons=document.querySelectorAll('.lang-switch button');
+const setLanguage=(lang)=>{buttons.forEach(btn=>btn.classList.toggle('active',btn.dataset.lang===lang));document.querySelectorAll('.lang').forEach((el,i)=>{const parent=el.parentElement;const langs=Array.from(parent.children).filter(x=>x.classList&&x.classList.contains('lang'));if(langs.length===2){langs[0].classList.toggle('active',lang==='en');langs[1].classList.toggle('active',lang==='el')}});document.documentElement.lang=lang};
+buttons.forEach(btn=>btn.addEventListener('click',()=>setLanguage(btn.dataset.lang)));setLanguage('en');
+function comingSoon(){const toast=document.getElementById('toast');toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2200)}
+function toggleMenu(){document.getElementById('sidebar').classList.toggle('open')}
+document.addEventListener('click',(e)=>{const sidebar=document.getElementById('sidebar');if(window.innerWidth<=920 && sidebar.classList.contains('open') && !sidebar.contains(e.target) && !e.target.closest('.mobile-menu')) sidebar.classList.remove('open')});
+</script>
+</body>
+</html>
